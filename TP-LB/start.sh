@@ -1,7 +1,6 @@
 #!/bin/bash
 docker network create netLB
-
-build -t im-nginx-lb tp-A
+docker build -t im-nginx-lb tp-A
 mkdir -p shared1 shared2
 
 echo '<h1>Salut 1</h1>' > shared1/index.html
@@ -21,7 +20,7 @@ docker run -d --rm \
 	--network netLB \
 	nginx:latest
 
-docker run -d \
+docker run -d --rm \
 	-p83:80 \
 	-v $(pwd):/srv \
 	--network netLB \
